@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arch Smokers - Customer Feedback</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #8B0000 0%, #A52A2A 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            background: white;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .logo-icon {
+            font-size: 40px;
+            color: #333;
+            position: relative;
+        }
+
+        .logo-icon::before {
+            content: "🔥";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 16px;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .tagline {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #FFD700;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        .feedback-form {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #8B0000;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .rating-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .rating-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .rating-option:hover {
+            background: #f0f0f0;
+        }
+
+        .rating-option input[type="radio"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .rating-option input[type="radio"]:checked + label {
+            color: #8B0000;
+            font-weight: 600;
+        }
+
+        .rating-option label {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.2rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #8B0000 0%, #A52A2A 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: 0 8px 25px rgba(139, 0, 0, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(139, 0, 0, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Success Message */
+        .success-message {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px 0;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .contact-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .contact-info h3 {
+            color: #FFD700;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .main-content {
+                padding: 25px;
+            }
+
+            .brand-name {
+                font-size: 2rem;
+            }
+
+            .tagline {
+                font-size: 1.3rem;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .rating-group {
+                justify-content: center;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #8B0000;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">🍴</div>
+            </div>
+            <h1 class="brand-name">ARCH SMOKERS</h1>
+            <p class="tagline">Smoke & Grill</p>
+            <h2 class="page-title">Customer Feedback</h2>
+            <p class="subtitle">We value your experience and would love to hear from you!</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <form class="feedback-form" id="feedbackForm" action="https://formspree.io/f/xkgvjggj" method="POST">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="visitDate">Date of Visit</label>
+                    <input type="date" id="visitDate" name="visitDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="mealType">What did you order?</label>
+                    <select id="mealType" name="mealType">
+                        <option value="">Select an option</option>
+                        <option value="brisket">Brisket</option>
+                        <option value="smoked-rib">Smoked Rib</option>
+                        <option value="brisket-burger">Brisket Burger</option>
+                        <option value="smash-burger">Smash Burger</option>
+                        <option value="sides">Sides</option>
+                        <option value="drinks">Drinks</option>
+                        <option value="multiple">Multiple Items</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Overall Rating *</label>
+                    <div class="rating-group">
+                        <div class="rating-option">
+                            <input type="radio" id="rating1" name="rating" value="1" required>
+                            <label for="rating1">1 <span class="stars">⭐</span></label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="rating2" name="rating" value="2">
+                            <label for="rating2">2 <span class="stars">⭐⭐</span></label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="rating3" name="rating" value="3">
+                            <label for="rating3">3 <span class="stars">⭐⭐⭐</span></label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="rating4" name="rating" value="4">
+                            <label for="rating4">4 <span class="stars">⭐⭐⭐⭐</span></label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="rating5" name="rating" value="5">
+                            <label for="rating5">5 <span class="stars">⭐⭐⭐⭐⭐</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="foodQuality">Food Quality Rating</label>
+                    <div class="rating-group">
+                        <div class="rating-option">
+                            <input type="radio" id="food1" name="foodQuality" value="1">
+                            <label for="food1">1 <span class="stars">⭐</span></label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="food2" name="foodQuality" value="2">
+                            <label for="food2">2 <span class="stars">⭐⭐</span></label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="food3" name="foodQuality" value="3">
+                            <label for="food3">3 <span class="stars">⭐⭐⭐</span></label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="food4" name="foodQuality" value="4">
+                            <label for="food4">4 <span class="stars">⭐⭐⭐⭐</span></label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="food5" name="foodQuality" value="5">
+                            <label for="food5">5 <span class="stars">⭐⭐⭐⭐⭐</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="serviceQuality">Service Quality Rating</label>
+                    <div class="rating-group">
+                        <div class="rating-option">
+                            <input type="radio" id="service1" name="serviceQuality" value="1">
+                            <label for="service1">1 <span class="stars">⭐</span></label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="service2" name="serviceQuality" value="2">
+                            <label for="service2">2 <span class="stars">⭐⭐</span></label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="service3" name="serviceQuality" value="3">
+                            <label for="service3">3 <span class="stars">⭐⭐⭐</span></label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="service4" name="serviceQuality" value="4">
+                            <label for="service4">4 <span class="stars">⭐⭐⭐⭐</span></label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="service5" name="serviceQuality" value="5">
+                            <label for="service5">5 <span class="stars">⭐⭐⭐⭐⭐</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="feedback">Tell us about your experience *</label>
+                    <textarea id="feedback" name="feedback" placeholder="Please share your thoughts about the food, service, atmosphere, and any suggestions for improvement..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="recommend">Would you recommend us to others?</label>
+                    <select id="recommend" name="recommend">
+                        <option value="">Select an option</option>
+                        <option value="definitely">Definitely!</option>
+                        <option value="probably">Probably</option>
+                        <option value="maybe">Maybe</option>
+                        <option value="probably-not">Probably Not</option>
+                        <option value="definitely-not">Definitely Not</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Feedback</button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Submitting your feedback...</p>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                <h3>Thank you for your feedback! 🎉</h3>
+                <p>We appreciate you taking the time to share your experience with us. Your feedback helps us continue to provide the best possible service to our customers.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="contact-info">
+                <h3>Visit Us</h3>
+                <p><strong>17 NATIONALWAY SHOPPING CTR</strong></p>
+                <p><strong>Hours:</strong> Friday & Saturday: 5:30 PM - 10:00 PM</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            // Don't prevent default - let the form submit to Formspree
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+            
+            // The form will submit to Formspree automatically
+            // Formspree will redirect back to this page with success/error parameters
+        });
+
+        // Check for Formspree success/error messages in URL
+        window.addEventListener('load', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const formspreeStatus = urlParams.get('formspree');
+            
+            if (formspreeStatus === 'success') {
+                document.getElementById('successMessage').style.display = 'block';
+                document.getElementById('successMessage').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            } else if (formspreeStatus === 'error') {
+                // Show error message
+                const errorMessage = document.createElement('div');
+                errorMessage.className = 'success-message';
+                errorMessage.style.background = 'linear-gradient(135deg, #f44336 0%, #d32f2f 100%)';
+                errorMessage.innerHTML = '<h3>Oops! Something went wrong 😕</h3><p>Please try submitting your feedback again, or contact us directly.</p>';
+                document.getElementById('feedbackForm').parentNode.insertBefore(errorMessage, document.getElementById('feedbackForm').nextSibling);
+                errorMessage.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // Set today's date as default for visit date
+        document.getElementById('visitDate').value = new Date().toISOString().split('T')[0];
+
+        // Add some interactive effects
+        document.querySelectorAll('.rating-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+            });
+        });
+    </script>
+</body>
+</html>
